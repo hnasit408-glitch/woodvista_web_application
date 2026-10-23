@@ -1,0 +1,475 @@
+<%@ Master Language="C#"
+    AutoEventWireup="true"
+    CodeBehind="AdminMaster.master.cs"
+    Inherits="woodvista.Admin.AdminMaster" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>WoodVista Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body, form {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background: #faf8f7;
+            color: #292522;
+            overflow: hidden;
+        }
+
+        /* MAIN LAYOUT */
+        .admin-layout {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 180px;
+            min-width: 180px;
+            height: 100%;
+            background: #f0eded;
+            border-right: 1px solid #e6e2e0;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        /* BRAND */
+        .brand {
+            height: 50px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            background: #faf8f7;
+            border-bottom: 1px solid #e7e2df;
+        }
+
+        .brand-logo {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            flex-shrink: 0;
+            border-radius: 4px;
+        }
+
+        .brand-name {
+            color: #60350f;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 1px;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            font-size: 8px;
+            color: #77716e;
+            white-space: nowrap;
+        }
+
+        /* NAVIGATION */
+        .sidebar-nav {
+            flex: 1;
+            min-height: 0;
+            padding: 8px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .nav-link {
+            height: 32px;
+            min-height: 32px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 14px;
+            color: #716b67;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            flex-shrink: 0;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-link:hover {
+            background: #e8e2de;
+            color: #60350f;
+        }
+
+        .nav-link.active {
+            background: #713000;
+            color: #ffffff;
+        }
+
+        .nav-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            min-width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .nav-icon svg {
+            display: block;
+            width: 15px;
+            height: 15px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* PROFILE AND LOGOUT */
+        .sidebar-bottom {
+            margin-top: auto;
+            flex-shrink: 0;
+            border-top: 1px solid #e7e2df;
+            background: #f5f2f0;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            min-height: 44px;
+        }
+
+        .profile-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 1px solid #d5b99e;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .profile-name {
+            font-size: 10px;
+            font-weight: 700;
+            color: #60350f;
+            margin-bottom: 1px;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .profile-role {
+            font-size: 8px;
+            color: #77716e;
+            white-space: nowrap;
+        }
+
+        .logout-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 32px;
+            padding: 0 14px;
+            text-decoration: none;
+            color: #716b67;
+            font-size: 11px;
+            border-top: 1px solid #e7e2df;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .logout-link:hover {
+            background: #e8e2de;
+            color: #713000;
+        }
+
+        /* CHILD PAGE CONTENT */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: #faf8f7;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            html, body, form {
+                height: 100%;
+                min-height: 100%;
+            }
+
+            body {
+                overflow: auto;
+            }
+
+            .admin-layout {
+                height: auto;
+                min-height: 100vh;
+                flex-direction: column;
+                overflow: visible;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+                height: auto;
+                flex-shrink: 0;
+            }
+
+            .brand {
+                height: 55px;
+                min-height: 55px;
+            }
+
+            .sidebar-nav {
+                flex: none;
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 6px;
+                padding: 6px;
+            }
+
+            .nav-link {
+                height: 30px;
+                min-height: 30px;
+                justify-content: center;
+                padding: 0 3px;
+                gap: 4px;
+                min-width: 0;
+                font-size: 9px;
+            }
+
+            .nav-icon {
+                width: 13px;
+                min-width: 13px;
+            }
+
+            .nav-icon svg {
+                width: 13px;
+                height: 13px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 0;
+            }
+
+            .profile {
+                min-height: 45px;
+                padding: 7px 12px;
+            }
+
+            .logout-link {
+                height: 35px;
+            }
+
+            .main-content {
+                height: auto;
+                min-height: 0;
+                overflow: visible;
+            }
+        }
+    </style>
+
+    <asp:ContentPlaceHolder
+        ID="HeadContent"
+        runat="server" />
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <div class="admin-layout">
+
+            <aside class="sidebar">
+
+                <!-- BRAND -->
+                <div class="brand">
+                    <img src="../Images/woodvista.JPG"
+                         alt="WoodVista Logo"
+                         class="brand-logo" />
+
+                    <div>
+                        <div class="brand-name">WoodVista</div>
+                        <div class="brand-subtitle">Showroom Manager</div>
+                    </div>
+                </div>
+
+                <!-- NAVIGATION -->
+                <nav class="sidebar-nav">
+
+                    <a href="AdminDashboard.aspx"
+                       class="nav-link" data-page="admindashboard.aspx">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="7" height="7"/>
+                                <rect x="14" y="3" width="7" height="7"/>
+                                <rect x="3" y="14" width="7" height="7"/>
+                                <rect x="14" y="14" width="7" height="7"/>
+                            </svg>
+                        </span>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="AdminProducts.aspx"
+                       class="nav-link active" data-page="adminproducts.aspx,addproduct.aspx,updateproduct.aspx">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                <line x1="12" y1="22.08" x2="12" y2="12"/>
+                            </svg>
+                        </span>
+                        <span>Products</span>
+                    </a>
+
+                    <a href="AdminCategories.aspx"
+                       class="nav-link" data-page="admincategories.aspx,addcategory.aspx,updatecategory.aspx">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3 21 20H3L12 3Z"/>
+                                <circle cx="12" cy="14" r="2"/>
+                            </svg>
+                        </span>
+                        <span>Categories</span>
+                    </a>
+
+                    <a href="AdminUsers.aspx"
+                       class="nav-link" data-page="adminusers.aspx">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="9" cy="8" r="3"/>
+                                <path d="M3 20v-2a6 6 0 0 1 12 0v2"/>
+                                <path d="M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"/>
+                            </svg>
+                        </span>
+                        <span>Users</span>
+                    </a>
+
+                    <a href="AdminOrders.aspx"
+                       class="nav-link" data-page="adminorders.aspx">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 8h14l1 13H4L5 8Z"/>
+                                <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+                            </svg>
+                        </span>
+                        <span>Orders</span>
+                    </a>
+
+                    <a href="AdminMessage.aspx"
+                       class="nav-link" data-page="adminmessage.aspx">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                                <path d="m4 7 8 6 8-6"/>
+                            </svg>
+                        </span>
+                        <span>Messages</span>
+                    </a>
+
+                </nav>
+
+                <!-- PROFILE AND LOGOUT -->
+                <div class="sidebar-bottom">
+
+                    <div class="profile">
+                        <a href="<%= ResolveUrl("~/Admin/AdminProfile.aspx") %>"
+                           class="profile-link"
+                           aria-label="Open Profile Settings">
+                            <div class="avatar">
+                                <img src="../Images/profile.png" alt="Profile" />
+                            </div>
+                        </a>
+
+                        <div>
+                            <a href="<%= ResolveUrl("~/Admin/AdminProfile.aspx") %>"
+                               class="profile-name">
+                                Eleanor Vance
+                            </a>
+                            <div class="profile-role">Showroom Manager</div>
+                        </div>
+                    </div>
+
+                    <a href="AdminLogin.aspx"
+                       class="logout-link">
+                        <span class="nav-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M10 17l5-5-5-5"/>
+                                <path d="M15 12H3"/>
+                                <path d="M12 3h8v18h-8"/>
+                            </svg>
+                        </span>
+                        <span><b>Logout</b></span>
+                    </a>
+
+                </div>
+
+            </aside>
+
+            <!-- CHILD PAGE CONTENT -->
+            <main class="main-content">
+                <asp:ContentPlaceHolder
+                    ID="MainContent"
+                    runat="server" />
+            </main>
+
+        </div>
+
+        <script type="text/javascript">
+            // Highlight current active menu item based on current URL
+            (function () {
+                var currentPath = window.location.pathname.toLowerCase();
+                var links = document.querySelectorAll('.sidebar-nav .nav-link');
+                links.forEach(function (link) {
+                    var pages = (link.getAttribute('data-page') || '').toLowerCase().split(',');
+                    var isActive = false;
+                    for (var i = 0; i < pages.length; i++) {
+                        var p = pages[i].trim();
+                        if (p && currentPath.indexOf(p) !== -1) {
+                            isActive = true;
+                            break;
+                        }
+                    }
+                    if (isActive) {
+                        link.classList.add('active');
+                    } else if (pages.length > 0 && pages[0] !== '') {
+                        link.classList.remove('active');
+                    }
+                });
+            })();
+        </script>
+
+    </form>
+</body>
+</html>
