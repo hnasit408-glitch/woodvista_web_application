@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in to your account - WoodVista</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <!-- WoodVista Custom Theme Stylesheet -->
+    <link href="Content/woodvista.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="wv-header">
+        <div class="wv-header-inner">
+            <a href="#" class="wv-logo">
+                <img src="Images/woodvista-logo.png" alt="WoodVista" class="wv-nav-logo" />
+                WoodVista
+            </a>
+
+            <nav class="wv-nav">
+                <a href="#" class="wv-nav-link active">Home</a>
+                <a href="#" class="wv-nav-link">Products</a>
+                <a href="#" class="wv-nav-link">Categories</a>
+                <a href="#" class="wv-nav-link">About</a>
+                <a href="#" class="wv-nav-link">Contact</a>
+            </nav>
+
+            <div class="wv-header-actions">
+                <!-- Search Icon -->
+                <a href="#" class="wv-action-icon" title="Search" aria-label="Search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </a>
+
+                <!-- Wishlist Icon -->
+                <a href="#" class="wv-action-icon" title="Wishlist" aria-label="Wishlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+
+                <!-- Cart Icon -->
+                <a href="#" class="wv-action-icon" title="Shopping Cart" aria-label="Shopping Cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                </a>
+
+                <!-- Account / Profile Icon -->
+                <a href="#" class="wv-action-icon" title="My Account" aria-label="My Account">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+
+                <!-- Login Button -->
+                <a href="Login.aspx" class="wv-nav-btn">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="wv-main-wrapper">
+        <!-- WoodVista Brand & Welcome Tagline -->
+        <div class="wv-heading-section">
+            <img src="Images/woodvista-logo.png" alt="WoodVista Logo" class="wv-brand-logo" />
+            <p class="wv-brand-subtitle">Welcome back to the showroom.</p>
+        </div>
+
+        <!-- Login Card -->
+        <div class="wv-login-card">
+            <h2 class="wv-card-title">Log in to your account</h2>
+
+            <!-- Feedback Alert -->
+            <div id="pnlAlert" class="wv-alert" style="display:none; background-color:#ecfdf5; border-color:#a7f3d0; color:#065f46;">
+                <span id="lblAlert"></span>
+            </div>
+
+            <!-- Form -->
+            <form id="loginForm" novalidate onsubmit="handleDemoSubmit(event)">
+                <!-- Email Address Field -->
+                <div class="wv-form-group">
+                    <label for="txtEmail" class="wv-form-label">Email address</label>
+                    <input type="text" id="txtEmail" class="wv-form-control" placeholder="name@company.com" autocomplete="email" />
+                    <span id="rfvEmail" class="wv-validation-error" style="display:none;">Email address is required.</span>
+                    <span id="revEmail" class="wv-validation-error" style="display:none;">Please enter a valid email address.</span>
+                </div>
+
+                <!-- Password Field -->
+                <div class="wv-form-group">
+                    <div class="wv-password-row">
+                        <label for="txtPassword" class="wv-form-label">Password</label>
+                        <a href="#" class="wv-forgot-link">Forgot password?</a>
+                    </div>
+                    <input type="password" id="txtPassword" class="wv-form-control" placeholder="••••••••" />
+                    <span id="rfvPassword" class="wv-validation-error" style="display:none;">Password is required.</span>
+                </div>
+
+                <!-- Remember Me Checkbox -->
+                <div class="wv-checkbox-group">
+                    <label class="wv-checkbox-label">
+                        <input type="checkbox" id="chkRememberMe" />
+                        <span>Remember me</span>
+                    </label>
+                </div>
+
+                <!-- Sign In Button -->
+                <button type="submit" class="wv-btn-primary">Sign In</button>
+
+                <!-- Sign Up Link -->
+                <div class="wv-card-footer">
+                    Don't have an account? <a href="#" class="wv-create-link">Create account</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="wv-footer">
+        <div class="wv-footer-inner">
+            <div class="wv-footer-col">
+                <div class="wv-footer-logo">WoodVista</div>
+                <p class="wv-footer-tagline">Premium wood showroom for quality materials.</p>
+            </div>
+            <div class="wv-footer-col">
+                <div class="wv-footer-heading">QUICK LINKS</div>
+                <ul class="wv-footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="wv-footer-col">
+                <div class="wv-footer-heading">CUSTOMER SERVICE</div>
+                <ul class="wv-footer-links">
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="#">Cart</a></li>
+                    <li><a href="#">Orders</a></li>
+                </ul>
+            </div>
+            <div class="wv-footer-col">
+                <div class="wv-footer-heading">CONTACT US</div>
+                <div class="wv-footer-contact">
+                    <p>123 WoodVista Way, Timber City</p>
+                    <p>+1 (555) 123-4567</p>
+                    <p><a href="mailto:hello@woodvista.com">hello@woodvista.com</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleDemoSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('txtEmail').value.trim();
+            const pass = document.getElementById('txtPassword').value;
+            const rfvEmail = document.getElementById('rfvEmail');
+            const revEmail = document.getElementById('revEmail');
+            const rfvPass = document.getElementById('rfvPassword');
+            const valSummary = document.getElementById('valSummary');
+            const summaryList = document.getElementById('summaryList');
+            const pnlAlert = document.getElementById('pnlAlert');
+            const lblAlert = document.getElementById('lblAlert');
+
+            rfvEmail.style.display = 'none';
+            revEmail.style.display = 'none';
+            rfvPass.style.display = 'none';
+            valSummary.style.display = 'none';
+            pnlAlert.style.display = 'none';
+            summaryList.innerHTML = '';
+
+            let errors = [];
+            const emailRegex = /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/;
+
+            if (!email) {
+                rfvEmail.style.display = 'block';
+                errors.push('Email address is required.');
+            } else if (!emailRegex.test(email)) {
+                revEmail.style.display = 'block';
+                errors.push('Please enter a valid email address.');
+            }
+
+            if (!pass) {
+                rfvPass.style.display = 'block';
+                errors.push('Password is required.');
+            }
+
+            if (errors.length > 0) {
+                errors.forEach(err => {
+                    const li = document.createElement('li');
+                    li.textContent = err;
+                    summaryList.appendChild(li);
+                });
+                valSummary.style.display = 'block';
+            } else {
+                pnlAlert.style.display = 'block';
+                lblAlert.textContent = 'Validation passed! Signed in as ' + email;
+            }
+        }
+    </script>
+</body>
+</html>
