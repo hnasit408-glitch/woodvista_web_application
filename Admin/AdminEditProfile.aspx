@@ -78,17 +78,17 @@
         }
 
         .photo-label {
-            display: block;
-            font-size: 11px;
+            display: inline-block;
+            font-size: 12.5px;
             font-weight: 700;
             color: #85400d;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
 
         .photo-file {
             display: block;
             max-width: 100%;
-            font-size: 11px;
+            font-size: 12.5px;
         }
 
         .edit-form {
@@ -97,12 +97,12 @@
 
         .edit-field {
             min-width: 0;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .edit-field label {
             display: block;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             color: #36322e;
             margin-bottom: 7px;
@@ -111,14 +111,14 @@
         .edit-input {
             display: block;
             width: 100%;
-            height: 37px;
-            padding: 0 11px;
+            height: 40px;
+            padding: 0 12px;
             border: 1px solid #dcd8d4;
-            border-radius: 2px;
+            border-radius: 6px;
             background: #fff;
             color: #38332f;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 12px;
+            font-family: inherit;
+            font-size: 13.5px;
             outline: none;
         }
 
@@ -284,8 +284,8 @@
                         AlternateText="Profile photo" />
 
                     <div class="profile-details">
-                        <h2>Eleanor Vance</h2>
-                        <p>Showroom Manager</p>
+                        <h2><asp:Literal ID="litHeaderName" runat="server">Admin</asp:Literal></h2>
+                        <p><asp:Literal ID="litHeaderRole" runat="server">Showroom Manager</asp:Literal></p>
 
                         <asp:Label ID="lblPhoto" runat="server"
                             AssociatedControlID="fuProfilePhoto"
@@ -293,23 +293,14 @@
                             CssClass="photo-label" />
 
                         <asp:FileUpload ID="fuProfilePhoto" runat="server"
-                            CssClass="photo-file" />
-
-                        <asp:RequiredFieldValidator ID="rfvProfilePhoto"
-                            runat="server"
-                            ControlToValidate="fuProfilePhoto"
-                            ValidationGroup="EditProfileGroup"
-                            EnableClientScript="false"
-                            Display="Dynamic"
-                            CssClass="edit-error"
-                            ErrorMessage="Profile picture is required."
-                            Text="Please select a profile picture." />
+                            CssClass="photo-file" accept=".jpg,.jpeg,.png,.webp,.gif" />
                     </div>
 
                 </div>
             </div>
 
             <div class="edit-form">
+                <asp:Label ID="lblStatus" runat="server" Visible="false" style="display:block; padding:12px 16px; margin-bottom:16px; border-radius:4px; font-weight:600; font-size:13px;"></asp:Label>
 
                
 
@@ -411,6 +402,18 @@
 
                 </div>
 
+                <!-- Department -->
+                <div class="edit-field">
+                    <asp:Label ID="lblDepartment" runat="server"
+                        AssociatedControlID="txtDepartment"
+                        Text="Department" />
+
+                    <asp:TextBox ID="txtDepartment" runat="server"
+                        CssClass="edit-input"
+                        MaxLength="100"
+                        placeholder="Operations & Inventory Management" />
+                </div>
+
                 <!-- Security -->
                 <div class="edit-security">
 
@@ -453,13 +456,15 @@
                     <asp:Button ID="btnCancel" runat="server"
                         Text="Cancel"
                         CssClass="edit-btn edit-cancel"
-                        CausesValidation="false" />
+                        CausesValidation="false"
+                        OnClick="btnCancel_Click" />
 
                     <asp:Button ID="btnUpdateProfile" runat="server"
                         Text="Update Profile"
                         CssClass="edit-btn edit-update"
                         CausesValidation="true"
-                        ValidationGroup="EditProfileGroup" />
+                        ValidationGroup="EditProfileGroup"
+                        OnClick="btnUpdateProfile_Click" />
 
                 </div>
 
@@ -468,5 +473,23 @@
         </section>
 
     </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var fileInput = document.getElementById('<%= fuProfilePhoto.ClientID %>');
+            var imgPreview = document.getElementById('<%= imgProfile.ClientID %>');
+            if (fileInput && imgPreview) {
+                fileInput.addEventListener('change', function () {
+                    if (fileInput.files && fileInput.files[0]) {
+                        var reader = new FileReader();
+                        reader.onload = function (e) {
+                            imgPreview.src = e.target.result;
+                        };
+                        reader.readAsDataURL(fileInput.files[0]);
+                    }
+                });
+            }
+        });
+    </script>
 
 </asp:Content>

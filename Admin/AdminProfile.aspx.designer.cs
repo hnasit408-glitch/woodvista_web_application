@@ -9,9 +9,14 @@
 
 namespace woodvista.Admin
 {
-
-
     public partial class AdminProfile
     {
+        protected global::System.Web.UI.WebControls.Panel pnlSuccess;
+        protected global::System.Web.UI.WebControls.Image imgProfile;
+        protected global::System.Web.UI.WebControls.Literal litAdminName;
+        protected global::System.Web.UI.WebControls.Literal litAdminRole;
+        protected global::System.Web.UI.WebControls.Literal litAdminEmail;
+        protected global::System.Web.UI.WebControls.Literal litAdminPhone;
+        protected global::System.Web.UI.WebControls.Literal litAdminDept;
     }
 }

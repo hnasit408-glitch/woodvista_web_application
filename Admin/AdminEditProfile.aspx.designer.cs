@@ -22,33 +22,13 @@ namespace woodvista.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Image imgProfile;
-
-        /// <summary>
-        /// lblPhoto control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litHeaderName;
+        protected global::System.Web.UI.WebControls.Literal litHeaderRole;
         protected global::System.Web.UI.WebControls.Label lblPhoto;
-
-        /// <summary>
-        /// fuProfilePhoto control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
         protected global::System.Web.UI.WebControls.FileUpload fuProfilePhoto;
-
-        /// <summary>
-        /// rfvProfilePhoto control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvProfilePhoto;
+        protected global::System.Web.UI.WebControls.Label lblStatus;
+        protected global::System.Web.UI.WebControls.Label lblDepartment;
+        protected global::System.Web.UI.WebControls.TextBox txtDepartment;
 
         /// <summary>
         /// lblFullName control.

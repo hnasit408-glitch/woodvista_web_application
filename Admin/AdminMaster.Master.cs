@@ -6,6 +6,11 @@ namespace woodvista.Admin
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["AdminId"] == null)
+            {
+                Response.Redirect("~/Admin/AdminLogin.aspx", false);
+                return;
+            }
         }
 
         public string GetNavClass(params string[] targetPages)
