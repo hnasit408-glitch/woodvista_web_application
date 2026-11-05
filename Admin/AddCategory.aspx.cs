@@ -35,54 +35,65 @@ namespace woodvista.Admin
             }
 
             // Image Upload Handling
-            if (!fuCategoryImage.HasFile)
+            if (fuCategoryImage.HasFile)
             {
-                ShowStatus("Category image is required.", false);
-                return;
-            }
+                string extension = Path.GetExtension(fuCategoryImage.FileName).ToLower();
+                string[] allowedExtensions = { ".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg" };
 
-            string extension = Path.GetExtension(fuCategoryImage.FileName).ToLower();
-            string[] allowedExtensions = { ".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg" };
+                if (Array.IndexOf(allowedExtensions, extension) == -1)
+                {
+                    ShowStatus("Only SVG, PNG, JPG or GIF images are allowed.", false);
+                    return;
+                }
 
-            if (Array.IndexOf(allowedExtensions, extension) == -1)
-            {
-                ShowStatus("Only SVG, PNG, JPG or GIF images are allowed.", false);
-                return;
-            }
+                if (fuCategoryImage.PostedFile.ContentLength > 5 * 1024 * 1024)
+                {
+                    ShowStatus("Uploaded image size must not exceed 5 MB.", false);
+                    return;
+                }
 
-            if (fuCategoryImage.PostedFile.ContentLength > 5 * 1024 * 1024)
-            {
-                ShowStatus("Uploaded image size must not exceed 5 MB.", false);
-                return;
+                try
+                {
+                    string targetFolder = Server.MapPath("~/Images/");
+                    if (!Directory.Exists(targetFolder))
+                    {
+                        Directory.CreateDirectory(targetFolder);
+                    }
+
+                    string safeBaseName = Path.GetFileNameWithoutExtension(fuCategoryImage.FileName);
+                    string uniqueSuffix = DateTime.Now.ToString("yyyyMMddHHmmssfff");
+                    savedFileName = $"category_{safeBaseName}_{uniqueSuffix}{extension}";
+                    string fullPath = Path.Combine(targetFolder, savedFileName);
+
+                    fuCategoryImage.SaveAs(fullPath);
+                }
+                catch (Exception ex)
+                {
+                    ShowStatus("Failed to save category image: " + ex.Message, false);
+                    return;
+                }
             }
 
             try
             {
-                string targetFolder = Server.MapPath("~/Images/");
-                if (!Directory.Exists(targetFolder))
-                {
-                    Directory.CreateDirectory(targetFolder);
-                }
+                string imgPath = !string.IsNullOrEmpty(savedFileName) ? "Images/" + savedFileName : "Images/plywood.jpg";
+                string sql = "INSERT INTO Categories (Name, Description, ImageUrl, CreatedAt) VALUES (@Name, @Description, @ImageUrl, GETDATE())";
+                DbHelper.ExecuteNonQuery(sql, new[] {
+                    DbHelper.Param("@Name", categoryName),
+                    DbHelper.Param("@Description", description),
+                    DbHelper.Param("@ImageUrl", imgPath)
+                });
 
-                string safeBaseName = Path.GetFileNameWithoutExtension(fuCategoryImage.FileName);
-                string uniqueSuffix = DateTime.Now.ToString("yyyyMMddHHmmssfff");
-                savedFileName = $"category_{safeBaseName}_{uniqueSuffix}{extension}";
-                string fullPath = Path.Combine(targetFolder, savedFileName);
+                ShowStatus($"Category <strong>{Server.HtmlEncode(categoryName)}</strong> was added successfully! <a href=\"AdminCategories.aspx\" style=\"color:#246826; text-decoration:underline; font-weight:600; margin-left:8px;\">View Categories &rarr;</a>", true);
 
-                fuCategoryImage.SaveAs(fullPath);
+                // Reset inputs
+                txtCategoryName.Text = string.Empty;
+                txtDescription.Text = string.Empty;
             }
             catch (Exception ex)
             {
-                ShowStatus("Failed to save category image: " + ex.Message, false);
-                return;
+                ShowStatus("Database error: " + ex.Message, false);
             }
-
-            // Success feedback
-            ShowStatus($"Category <strong>{Server.HtmlEncode(categoryName)}</strong> was added successfully! <a href=\"AdminCategories.aspx\" style=\"color:#246826; text-decoration:underline; font-weight:600; margin-left:8px;\">View Categories &rarr;</a>", true);
-
-            // Reset inputs
-            txtCategoryName.Text = string.Empty;
-            txtDescription.Text = string.Empty;
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)

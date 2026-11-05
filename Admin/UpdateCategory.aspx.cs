@@ -1,4 +1,5 @@
 using System;
+using System.Data;
 using System.IO;
 using System.Web.UI;
 
@@ -20,25 +21,29 @@ namespace woodvista.Admin
 
         private void LoadCategoryData(string id)
         {
-            if (id == "1")
+            if (int.TryParse(id, out int catId))
             {
-                txtCategoryName.Text = "Plywood";
-                txtDescription.Text = "Premium structural plywood suitable for furniture, cabinetry, and construction.";
-                ucPreviewImg.Src = "../Images/plywood.jpg";
+                DataTable dt = DbHelper.ExecuteQuery("SELECT Name, Description, ImageUrl FROM Categories WHERE CategoryId = @Id", new[] {
+                    DbHelper.Param("@Id", catId)
+                });
+
+                if (dt.Rows.Count > 0)
+                {
+                    DataRow row = dt.Rows[0];
+                    txtCategoryName.Text = Convert.ToString(row["Name"]);
+                    txtDescription.Text = Convert.ToString(row["Description"]);
+                    string img = Convert.ToString(row["ImageUrl"]);
+                    if (!string.IsNullOrEmpty(img))
+                    {
+                        ucPreviewImg.Src = ResolveUrl("~/" + img);
+                    }
+                    return;
+                }
             }
-            else if (id == "3")
-            {
-                txtCategoryName.Text = "Flush Doors";
-                txtDescription.Text = "Solid core flush doors suitable for residential and commercial use.";
-                ucPreviewImg.Src = "../Images/walnut.JPG";
-            }
-            else
-            {
-                // Default category (Matches the screenshot: Laminates)
-                txtCategoryName.Text = "Laminates";
-                txtDescription.Text = "High-quality laminates suitable for various interior applications. Available in multiple textures and finishes.";
-                ucPreviewImg.Src = "../Images/laminate.jpg";
-            }
+
+            txtCategoryName.Text = "Laminates";
+            txtDescription.Text = "High-quality laminates suitable for various interior applications.";
+            ucPreviewImg.Src = "../Images/laminate.jpg";
         }
 
         protected void btnUpdateCategory_Click(object sender, EventArgs e)
@@ -52,6 +57,7 @@ namespace woodvista.Admin
 
             string categoryName = txtCategoryName.Text.Trim();
             string description = txtDescription.Text.Trim();
+            string savedFileName = string.Empty;
 
             if (string.IsNullOrWhiteSpace(description))
             {
@@ -87,7 +93,7 @@ namespace woodvista.Admin
 
                     string safeBaseName = Path.GetFileNameWithoutExtension(fuCategoryImage.FileName);
                     string uniqueSuffix = DateTime.Now.ToString("yyyyMMddHHmmssfff");
-                    string savedFileName = $"cat_{safeBaseName}_{uniqueSuffix}{extension}";
+                    savedFileName = $"cat_{safeBaseName}_{uniqueSuffix}{extension}";
                     string fullPath = Path.Combine(targetFolder, savedFileName);
 
                     fuCategoryImage.SaveAs(fullPath);
@@ -100,8 +106,40 @@ namespace woodvista.Admin
                 }
             }
 
-            // Success feedback
-            ShowStatus($"Category <strong>{Server.HtmlEncode(categoryName)}</strong> was updated successfully! <a href=\"AdminCategories.aspx\" style=\"color:#246826; text-decoration:underline; font-weight:600; margin-left:8px;\">View Categories &rarr;</a>", true);
+            try
+            {
+                string id = Request.QueryString["id"];
+                if (int.TryParse(id, out int catId))
+                {
+                    if (!string.IsNullOrEmpty(savedFileName))
+                    {
+                        DbHelper.ExecuteNonQuery("UPDATE Categories SET Name = @Name, Description = @Description, ImageUrl = @ImageUrl WHERE CategoryId = @Id", new[] {
+                            DbHelper.Param("@Name", categoryName),
+                            DbHelper.Param("@Description", description),
+                            DbHelper.Param("@ImageUrl", "Images/" + savedFileName),
+                            DbHelper.Param("@Id", catId)
+                        });
+                    }
+                    else
+                    {
+                        DbHelper.ExecuteNonQuery("UPDATE Categories SET Name = @Name, Description = @Description WHERE CategoryId = @Id", new[] {
+                            DbHelper.Param("@Name", categoryName),
+                            DbHelper.Param("@Description", description),
+                            DbHelper.Param("@Id", catId)
+                        });
+                    }
+
+                    ShowStatus($"Category <strong>{Server.HtmlEncode(categoryName)}</strong> was updated successfully! <a href=\"AdminCategories.aspx\" style=\"color:#246826; text-decoration:underline; font-weight:600; margin-left:8px;\">View Categories &rarr;</a>", true);
+                }
+                else
+                {
+                    ShowStatus("Invalid category ID.", false);
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowStatus("Database error: " + ex.Message, false);
+            }
         }
 
         protected void btnCancel_Click(object sender, EventArgs e)
@@ -112,7 +150,7 @@ namespace woodvista.Admin
         private void ShowStatus(string message, bool isSuccess)
         {
             lblStatus.Visible = true;
-            string alertClass = isSuccess ? "uc-alert uc-alert-success" : "uc-alert uc-alert-danger";
+            string alertClass = isSuccess ? "ac-alert ac-alert-success" : "ac-alert ac-alert-danger";
             lblStatus.Text = $"<div class=\"{alertClass}\"><span>{message}</span></div>";
         }
     }

@@ -8,73 +8,73 @@
 
         .categories-page {
             width: 100%;
-            padding: 20px 30px;
-            font-family: Arial, Helvetica, sans-serif;
-            color: #292929;
-            padding: 16px 24px;
+            padding: 28px 36px;
+            font-family: inherit;
+            color: #292522;
         }
 
-        /* Heading: 18px */
+        /* Heading: 26px */
         .products-title {
-            font-size: 18px;
+            font-size: 26px;
             font-weight: 700;
-            line-height: 1.3;
-            margin: 0 0 5px 0;
+            line-height: 1.2;
+            margin: 0;
             color: #60350f;
         }
 
-        /* Subtitle: 9px */
+        /* Subtitle: 13.5px */
         .products-subtitle {
-            font-size: 9px;
-            line-height: 1.5;
-            color: #777777;
-            margin: 0;
+            font-size: 13.5px;
+            line-height: 1.45;
+            color: #7a726d;
+            margin: 6px 0 0;
         }
 
         .categories-header {
-            margin-bottom: 18px;
+            margin-bottom: 24px;
         }
 
         /* Search bar */
         .categories-toolbar {
             display: flex;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
         }
         .categories-heading-row {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: space-between;
             gap: 20px;
             width: 100%;
-            margin-bottom: 18px;
+            margin-bottom: 24px;
         }
 
         .categories-header {
             margin-bottom: 0;
         }
-        /* Search and filter text: 9px */
+        /* Search and filter text: 13.5px */
         .search-input,
         .filter-select {
-            width: 175px;
-            height: 32px;
-            padding: 0 10px;
-            border: 1px solid #e2e0dd;
-            border-radius: 4px;
+            width: 280px;
+            max-width: 100%;
+            height: 40px;
+            padding: 0 14px;
+            border: 1px solid #dcd5d1;
+            border-radius: 6px;
             background-color: #ffffff;
-            color: #444444;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 9px;
+            color: #292522;
+            font-family: inherit;
+            font-size: 13.5px;
             outline: none;
         }
 
         .search-input:focus,
         .filter-select:focus {
-            border-color: #8b4513;
+            border-color: #713000;
         }
 
         .search-input::placeholder {
-            color: #777777;
+            color: #7a726d;
             opacity: 1;
         }
 
@@ -82,9 +82,10 @@
         .categories-table-container {
             width: 100%;
             overflow-x: auto;
-            border: 1px solid #e9e7e4;
-            border-radius: 4px;
+            border: 1px solid #e2ddd9;
+            border-radius: 8px;
             background-color: #ffffff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
         }
 
         .products-table {
@@ -93,26 +94,28 @@
             table-layout: fixed;
         }
 
-        /* Table headings: 9px */
+        /* Table headings: 12.5px */
         .products-table th {
-            padding: 10px;
-            font-size: 9px;
+            padding: 14px 16px;
+            font-size: 12.5px;
             font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
             line-height: 1.4;
             text-align: left;
-            color: #555555;
-            background-color: #f7f5f3;
-            border-bottom: 1px solid #e8e6e3;
+            color: #554e4a;
+            background-color: #f7f4f2;
+            border-bottom: 1.5px solid #e2ddd9;
             white-space: nowrap;
         }
 
-        /* Table cells and descriptions: 10px */
+        /* Table cells and descriptions: 13.5px */
         .products-table td {
-            padding: 11px 10px;
-            font-size: 10px;
-            line-height: 1.4;
-            color: #555555;
-            border-bottom: 1px solid #eeece9;
+            padding: 14px 16px;
+            font-size: 13.5px;
+            line-height: 1.45;
+            color: #6e6661;
+            border-bottom: 1px solid #eee9e6;
             vertical-align: middle;
         }
 
@@ -127,28 +130,22 @@
         /* Column widths */
         .products-table th:nth-child(1),
         .products-table td:nth-child(1) {
-            width: 26%;
+            width: 28%;
         }
 
         .products-table th:nth-child(2),
         .products-table td:nth-child(2) {
-            width: 34%;
+            width: 44%;
         }
 
         .products-table th:nth-child(3),
         .products-table td:nth-child(3) {
-            width: 10%;
+            width: 12%;
             text-align: center;
         }
 
         .products-table th:nth-child(4),
         .products-table td:nth-child(4) {
-            width: 14%;
-            text-align: center;
-        }
-
-        .products-table th:nth-child(5),
-        .products-table td:nth-child(5) {
             width: 16%;
             text-align: center;
         }
@@ -165,45 +162,42 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    height: 32px;
-    padding: 0 12px;
+    height: 40px;
+    padding: 0 16px;
     border: none;
-    border-radius: 2px;
+    border-radius: 6px;
     background: #713000;
     color: #fff;
     text-decoration: none;
-    font-size: 9px;
-    font-weight: 700;
+    font-size: 13.5px;
+    font-weight: 600;
     white-space: nowrap;
 }
 
 .add-button:hover {
     background: #8b4310;
 } 
-        .category-icon {
-            width: 26px;
-            height: 26px;
-            min-width: 26px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #f5f0e9;
-            border-radius: 3px;
-            color: #89501f;
-            font-size: 12px;
-            font-weight: 700;
+        .category-thumb {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #eee9e6;
+            background-color: #f5f2f0;
+            display: block;
         }
 
-        /* Category names: 10px */
+        /* Category names: 13.5px */
         .product-name {
             display: block;
             min-width: 0;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            font-size: 10px;
+            font-size: 13.5px;
             font-weight: 600;
-            color: #4b3828;
+            color: #2e2824;
         }
 
         .category-description {
@@ -213,13 +207,13 @@
             white-space: nowrap;
         }
 
-        /* Status badges: 9px */
+        /* Status badges: 12px */
         .stock-badge {
             display: inline-block;
-            padding: 3px 6px;
-            border-radius: 2px;
-            font-size: 9px;
-            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
             line-height: 1.2;
             white-space: nowrap;
         }
@@ -252,7 +246,7 @@
             border: none;
             background: transparent;
             color: #555555;
-            font-size: 13px;
+            font-size: 16px;
             line-height: 1;
             text-decoration: none;
             cursor: pointer;
@@ -300,16 +294,6 @@
 
 </div>
 
-        <!-- Search box -->
-        <div class="categories-toolbar">
-            <asp:TextBox
-                ID="txtSearchCategories"
-                runat="server"
-                CssClass="search-input"
-                placeholder="Search categories...">
-            </asp:TextBox>
-        </div>
-
         <!-- Categories table -->
         <div class="categories-table-container">
 
@@ -320,145 +304,37 @@
                         <th>Name</th>
                         <th>Description</th>
                         <th>Products</th>
-                        <th>Status</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
 
                 <tbody>
-
-                    <!-- Category 1 -->
-                    <tr>
-                        <td>
-                            <div class="category-name-cell">
-                                <div class="category-icon">&#9670;</div>
-                                <span class="product-name">
-                                    Premium Plywood
-                                </span>
-                            </div>
-                        </td>
-
-                        <td>
-                            <span class="category-description">
-                                High-quality, durable plywood for structural and interior applications.
-                            </span>
-                        </td>
-
-                        <td>142</td>
-
-                        <td>
-                            <span class="stock-badge status-active">
-                                Active
-                            </span>
-                        </td>
-
-                        <td>
-                            <div class="category-actions">
-                                <a href="UpdateCategory.aspx?id=1" class="action-icon" title="Edit">&#9998;</a>
-                                <a href="#" class="action-icon" title="Delete">&#128465;</a>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <!-- Category 2 -->
-                    <tr>
-                        <td>
-                            <div class="category-name-cell">
-                                <div class="category-icon">&#9675;</div>
-                                <span class="product-name">
-                                    Decorative Laminates
-                                </span>
-                            </div>
-                        </td>
-
-                        <td>
-                            <span class="category-description">
-                                Aesthetic surface laminates available in various textures and finishes.
-                            </span>
-                        </td>
-
-                        <td>356</td>
-
-                        <td>
-                            <span class="stock-badge status-active">
-                                Active
-                            </span>
-                        </td>
-
-                        <td>
-                            <div class="category-actions">
-                                <a href="UpdateCategory.aspx?id=2" class="action-icon" title="Edit">&#9998;</a>
-                                <a href="#" class="action-icon" title="Delete">&#128465;</a>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <!-- Category 3 -->
-                    <tr>
-                        <td>
-                            <div class="category-name-cell">
-                                <div class="category-icon">&#9633;</div>
-                                <span class="product-name">
-                                    Flush Doors
-                                </span>
-                            </div>
-                        </td>
-
-                        <td>
-                            <span class="category-description">
-                                Solid core flush doors suitable for residential and commercial use.
-                            </span>
-                        </td>
-
-                        <td>84</td>
-
-                        <td>
-                            <span class="stock-badge status-active">
-                                Active
-                            </span>
-                        </td>
-
-                        <td>
-                            <div class="category-actions">
-                                <a href="UpdateCategory.aspx?id=3" class="action-icon" title="Edit">&#9998;</a>
-                                <a href="#" class="action-icon" title="Delete">&#128465;</a>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <!-- Category 4 -->
-                    <tr>
-                        <td>
-                            <div class="category-name-cell">
-                                <div class="category-icon">&#9881;</div>
-                                <span class="product-name">
-                                    Hardware &amp; Adhesives
-                                </span>
-                            </div>
-                        </td>
-
-                        <td>
-                            <span class="category-description">
-                                Essential hardware fittings and industrial adhesives for installation.
-                            </span>
-                        </td>
-
-                        <td>210</td>
-
-                        <td>
-                            <span class="stock-badge status-archived">
-                                Archived
-                            </span>
-                        </td>
-
-                        <td>
-                            <div class="category-actions">
-                                <a href="UpdateCategory.aspx?id=4" class="action-icon" title="Edit">&#9998;</a>
-                                <a href="#" class="action-icon" title="Delete">&#128465;</a>
-                            </div>
-                        </td>
-                    </tr>
-
+                    <asp:Repeater ID="rptCategories" runat="server">
+                        <ItemTemplate>
+                            <tr>
+                                <td>
+                                    <div class="category-name-cell">
+                                        <img src='<%# ResolveUrl(String.IsNullOrEmpty(Convert.ToString(Eval("ImageUrl"))) ? "~/Images/cat-plywood.jpg" : "~/" + Eval("ImageUrl").ToString().TrimStart('~', '/')) %>' alt='<%# Eval("Name") %>' class="category-thumb" />
+                                        <span class="product-name">
+                                            <%# Eval("Name") %>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="category-description">
+                                        <%# Eval("Description") %>
+                                    </span>
+                                </td>
+                                <td><%# Eval("ProductCount") %></td>
+                                <td>
+                                    <div class="category-actions">
+                                        <a href='<%# "UpdateCategory.aspx?id=" + Eval("CategoryId") %>' class="action-icon" title="Edit">&#9998;</a>
+                                        <a href='<%# "AdminCategories.aspx?action=del&id=" + Eval("CategoryId") %>' class="action-icon" title="Delete" onclick="return confirm('Are you sure you want to delete this category?');">&#128465;</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </ItemTemplate>
+                    </asp:Repeater>
                 </tbody>
 
             </table>

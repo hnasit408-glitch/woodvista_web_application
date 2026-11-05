@@ -37,21 +37,21 @@
 
         /* PAGE TITLE */
         .uc-title {
-            font-size: 20px;
+            font-size: 26px;
             font-weight: 700;
-            color: #221a15;
-            margin: 0 0 12px 0;
-            line-height: 24px;
+            color: #60350f;
+            margin: 0 0 16px 0;
+            line-height: 1.2;
             letter-spacing: -0.2px;
             flex-shrink: 0;
         }
 
         /* STATUS ALERTS */
         .uc-alert {
-            padding: 6px 12px;
-            border-radius: 4px;
-            margin-bottom: 8px;
-            font-size: 10.5px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 13.5px;
             line-height: 1.4;
             display: flex;
             align-items: center;
@@ -96,30 +96,30 @@
         }
 
         .uc-label {
-            font-size: 10.5px;
+            font-size: 13px;
             font-weight: 600;
             color: #3b322a;
-            line-height: 12px;
+            line-height: 1.3;
         }
 
         .uc-error-inline {
-            font-size: 9.5px;
+            font-size: 12px;
             font-weight: 600;
             color: #d32f2f;
-            line-height: 12px;
+            line-height: 1.3;
             white-space: nowrap;
         }
 
         .uc-input {
             display: block;
             width: 100%;
-            height: 32px;
-            padding: 0 10px;
+            height: 38px;
+            padding: 0 12px;
             border: 1px solid #dcd5cf;
-            border-radius: 4px;
+            border-radius: 6px;
             background: #ffffff;
             color: #2e2621;
-            font-size: 11px;
+            font-size: 13.5px;
             font-family: inherit;
             outline: none;
             transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -132,7 +132,7 @@
 
         .uc-input::placeholder {
             color: #a49c95;
-            font-size: 11px;
+            font-size: 13px;
         }
 
         .uc-textarea {
@@ -239,9 +239,9 @@
         }
 
         .uc-btn {
-            height: 31px;
-            padding: 0 18px;
-            font-size: 11px;
+            height: 38px;
+            padding: 0 20px;
+            font-size: 13.5px;
             font-weight: 700;
             font-family: inherit;
             border-radius: 3px;
