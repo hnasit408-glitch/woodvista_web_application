@@ -37,20 +37,20 @@
 
         /* PAGE TITLE */
         .ap-title {
-            font-size: 18px;
+            font-size: 26px;
             font-weight: 700;
-            color: #231c17;
-            margin: 0 0 10px 0;
-            line-height: 22px;
+            color: #60350f;
+            margin: 0 0 16px 0;
+            line-height: 1.2;
             flex-shrink: 0;
         }
 
         /* STATUS ALERTS */
         .ap-alert {
-            padding: 6px 12px;
-            border-radius: 4px;
-            margin-bottom: 8px;
-            font-size: 10.5px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 13.5px;
             line-height: 1.4;
             display: flex;
             align-items: center;
@@ -102,30 +102,30 @@
         }
 
         .ap-label {
-            font-size: 10px;
+            font-size: 13px;
             font-weight: 600;
             color: #3b322a;
-            line-height: 12px;
+            line-height: 1.3;
         }
 
         .ap-error-inline {
-            font-size: 9.5px;
+            font-size: 12px;
             font-weight: 600;
             color: #d32f2f;
-            line-height: 12px;
+            line-height: 1.3;
             white-space: nowrap;
         }
 
         .ap-input {
             display: block;
             width: 100%;
-            height: 31px;
-            padding: 0 10px;
+            height: 38px;
+            padding: 0 12px;
             border: 1px solid #dcd5cf;
-            border-radius: 4px;
+            border-radius: 6px;
             background: #ffffff;
             color: #2e2621;
-            font-size: 11px;
+            font-size: 13.5px;
             font-family: inherit;
             outline: none;
             transition: border-color 0.15s ease;
@@ -138,7 +138,7 @@
 
         .ap-input::placeholder {
             color: #a49c95;
-            font-size: 11px;
+            font-size: 13px;
         }
 
         .ap-select {
@@ -253,12 +253,12 @@
         }
 
         .ap-btn {
-            height: 31px;
-            padding: 0 18px;
-            font-size: 11px;
+            height: 38px;
+            padding: 0 20px;
+            font-size: 13.5px;
             font-weight: 600;
             font-family: inherit;
-            border-radius: 4px;
+            border-radius: 6px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -552,11 +552,6 @@
                 <asp:DropDownList ID="ddlCategory" runat="server"
                     CssClass="ap-input ap-select">
                     <asp:ListItem Text="Select category" Value="" />
-                    <asp:ListItem Text="Laminates" Value="Laminates" />
-                    <asp:ListItem Text="Plywood" Value="Plywood" />
-                    <asp:ListItem Text="Veneers" Value="Veneers" />
-                    <asp:ListItem Text="MDF Board" Value="MDF Board" />
-                    <asp:ListItem Text="Hardware" Value="Hardware" />
                 </asp:DropDownList>
             </div>
 
@@ -637,6 +632,39 @@
                         MaxLength="8"
                         placeholder="0" />
                 </div>
+            </div>
+
+            <!-- 5B. OFFER DISCOUNT (%) -->
+            <div class="ap-field">
+                <div class="ap-label-bar">
+                    <asp:Label ID="lblDiscount" runat="server"
+                        AssociatedControlID="txtDiscount"
+                        CssClass="ap-label"
+                        Text="Offer Discount (%)" />
+                    <asp:RegularExpressionValidator ID="revDiscount" runat="server"
+                        ControlToValidate="txtDiscount"
+                        ValidationGroup="Product"
+                        ValidationExpression="^\d{1,2}$"
+                        ErrorMessage="Offer Discount must be 0 to 90."
+                        Text="* 0 to 90 only"
+                        CssClass="ap-error-inline"
+                        Display="Dynamic" />
+                    <asp:RangeValidator ID="rvDiscount" runat="server"
+                        ControlToValidate="txtDiscount"
+                        Type="Integer"
+                        MinimumValue="0"
+                        MaximumValue="90"
+                        ValidationGroup="Product"
+                        ErrorMessage="Offer Discount must be between 0 and 90."
+                        Text="* 0 to 90 only"
+                        CssClass="ap-error-inline"
+                        Display="Dynamic" />
+                </div>
+                <asp:TextBox ID="txtDiscount" runat="server"
+                    CssClass="ap-input"
+                    MaxLength="2"
+                    Text="0"
+                    placeholder="0 (no offer)" />
             </div>
 
             <!-- 6. DESCRIPTION -->

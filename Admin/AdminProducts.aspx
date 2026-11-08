@@ -10,13 +10,12 @@
     .products-page {
         width: 100%;
         height: 100%;
-        padding: 16px 24px;
+        padding: 28px 36px;
         background: #faf8f7;
-        color: #30251d;
-        font-family: Arial, Helvetica, sans-serif;
+        color: #292522;
+        font-family: inherit;
         overflow-y: auto;
         overflow-x: hidden;
-
     }
 
     /* PAGE HEADER */
@@ -24,23 +23,23 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 25px;
+        gap: 16px;
+        margin-bottom: 24px;
     }
 
     .products-title {
-        margin: 0 0 5px;
+        margin: 0;
         color: #60350f;
-        font-size: 18px;
-        line-height: 23px;
+        font-size: 26px;
+        line-height: 1.2;
         font-weight: 700;
     }
 
     .products-subtitle {
-        margin: 0;
-        color: #77716e;
-        font-size: 9px;
-        line-height: 14px;
+        margin: 6px 0 0;
+        color: #7a726d;
+        font-size: 13.5px;
+        line-height: 1.45;
     }
 
     .add-button {
@@ -48,15 +47,15 @@
         align-items: center;
         justify-content: center;
         gap: 6px;
-        height: 32px;
-        padding: 0 12px;
+        height: 40px;
+        padding: 0 16px;
         border: none;
-        border-radius: 2px;
+        border-radius: 6px;
         background: #713000;
         color: #fff;
         text-decoration: none;
-        font-size: 9px;
-        font-weight: 700;
+        font-size: 13.5px;
+        font-weight: 600;
         white-space: nowrap;
     }
 
@@ -67,9 +66,9 @@
     /* SEARCH AND FILTERS */
     .toolbar {
         display: grid;
-        grid-template-columns: minmax(130px, 1fr) 120px 110px;
-        gap: 8px;
-        margin-bottom: 13px;
+        grid-template-columns: minmax(220px, 1fr) 210px 160px;
+        gap: 12px;
+        margin-bottom: 16px;
     }
 
     .search-box {
@@ -79,8 +78,8 @@
 
     .search-symbol {
         position: absolute;
-        top: 8px;
-        left: 10px;
+        top: 11px;
+        left: 12px;
         color: #77716e;
         font-size: 14px;
         pointer-events: none;
@@ -90,66 +89,67 @@
     .filter-select {
         display: block;
         width: 100%;
-        height: 32px;
-        padding: 0 9px;
-        border: 1px solid #e9e4e1;
-        border-radius: 4px;
+        height: 40px;
+        padding: 0 14px;
+        border: 1px solid #dcd5d1;
+        border-radius: 6px;
         outline: none;
         background: #fff;
-        color: #514943;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 9px;
+        color: #292522;
+        font-family: inherit;
+        font-size: 13.5px;
     }
 
     .search-input {
-        padding-left: 29px;
+        padding-left: 14px;
     }
 
     .search-input:focus,
     .filter-select:focus {
-        border-color: #a66a3d;
+        border-color: #713000;
     }
 
     /* PRODUCTS TABLE */
     .table-container {
         width: 100%;
-        border: 1px solid #eee9e6;
+        border: 1px solid #e2ddd9;
         background: #fff;
         overflow-x: auto;
-        border-radius: 4px;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
     }
 
     .products-table {
         width: 100%;
-        min-width: 560px;
+        min-width: 680px;
         table-layout: fixed;
         border-collapse: collapse;
         background: #fff;
-        font-size: 10px;
+        font-size: 13.5px;
     }
 
     .products-table thead {
-        background: #f5f2f0;
+        background: #f7f4f2;
     }
 
     .products-table th {
-        height: 32px;
-        padding: 5px;
-        border-bottom: 1px solid #e7e2df;
-        color: #60350f;
+        padding: 14px 16px;
+        border-bottom: 1.5px solid #e2ddd9;
+        color: #554e4a;
         text-align: left;
-        font-size: 9px;
-        font-weight: 700;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
         white-space: nowrap;
     }
 
     .products-table td {
-        height: 72px;
-        padding: 6px 5px;
-        border-bottom: 1px solid #e7e2df;
-        color: #716b67;
-        font-size: 10px;
-        line-height: 13px;
+        padding: 14px 16px;
+        border-bottom: 1px solid #eee9e6;
+        color: #6e6661;
+        font-size: 13.5px;
+        line-height: 1.45;
         vertical-align: middle;
         overflow-wrap: break-word;
     }
@@ -159,26 +159,20 @@
     }
 
     .products-table tbody tr:hover {
-        background: #fdfcfb;
+        background: #faf7f5;
     }
 
     /* COLUMN WIDTHS */
-    .check-col {
-        text-align: center !important;
-        width: 5px;
-       
-    }
-
     .product-col {
-        width: 23%;
+        width: 24%;
     }
 
     .description-col {
-        width: 21%;
+        width: 23%;
     }
 
     .category-col {
-        width: 12%;
+        width: 13%;
     }
 
     .price-col {
@@ -196,7 +190,7 @@
     }
 
     .actions-col {
-        width: 9%;
+        width: 10%;
         text-align: center !important;
     }
 
@@ -204,16 +198,17 @@
     .product-cell {
         display: flex;
         align-items: center;
-        gap: 7px;
+        gap: 10px;
         min-width: 0;
     }
 
     .product-image {
         display: block;
-        width: 29px;
-        height: 29px;
-        flex: 0 0 29px;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
         object-fit: cover;
+        border-radius: 4px;
         border: 1px solid #eee9e6;
         background: #f5f2f0;
     }
@@ -221,16 +216,16 @@
     .product-name {
         display: block;
         min-width: 0;
-        color: #30251d;
-        font-size: 10px;
-        line-height: 13px;
-        font-weight: 700;
+        color: #2e2824;
+        font-size: 13.5px;
+        line-height: 1.45;
+        font-weight: 600;
         overflow-wrap: break-word;
     }
 
     .product-checkbox {
-        width: 9px;
-        height: 9px;
+        width: 14px;
+        height: 14px;
         margin: 0;
         accent-color: #713000;
         vertical-align: middle;
@@ -239,14 +234,14 @@
     /* STOCK STATUS */
     .stock-badge {
         display: inline-block;
-        padding: 4px 5px;
-        border-radius: 6px;
+        padding: 4px 10px;
+        border-radius: 12px;
         background: #006b80;
         color: #fff;
         text-align: center;
-        font-size: 9px;
-        line-height: 11px;
-        font-weight: 700;
+        font-size: 12px;
+        line-height: 1.2;
+        font-weight: 600;
         white-space: nowrap;
     }
 
@@ -260,15 +255,15 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 7px;
+        gap: 12px;
     }
 
     .action-link {
         display: inline-block;
         color: #716b67;
         text-decoration: none;
-        font-size: 13px;
-        line-height: 15px;
+        font-size: 16px;
+        line-height: 1;
     }
 
     .action-link:hover {
@@ -278,28 +273,28 @@
     /* RESPONSIVE LAYOUT */
     @media (max-width: 900px) {
         .products-page {
-            padding: 18px 12px;
+            padding: 18px 16px;
         }
 
         .products-table th,
         .products-table td {
-            padding-left: 4px;
-            padding-right: 4px;
+            padding-left: 10px;
+            padding-right: 10px;
         }
 
         .product-cell {
-            gap: 5px;
+            gap: 8px;
         }
 
         .product-image {
-            width: 25px;
-            height: 25px;
-            flex-basis: 25px;
+            width: 34px;
+            height: 34px;
+            flex-basis: 34px;
         }
 
         .product-name {
-            font-size: 9px;
-            line-height: 12px;
+            font-size: 13px;
+            line-height: 1.35;
         }
     }
 
@@ -352,7 +347,7 @@
     <div class="toolbar">
 
         <div class="search-box">
-            <span class="search-symbol">&#128269;</span>
+            <span class="search-symbol"></span>
 
             <asp:TextBox ID="txtSearch" runat="server"
                 CssClass="search-input"
@@ -362,9 +357,6 @@
         <asp:DropDownList ID="ddlCategory" runat="server"
             CssClass="filter-select">
             <asp:ListItem Value="">All Categories</asp:ListItem>
-            <asp:ListItem Value="Veneers">Veneers</asp:ListItem>
-            <asp:ListItem Value="Laminates">Laminates</asp:ListItem>
-            <asp:ListItem Value="Plywood">Plywood</asp:ListItem>
         </asp:DropDownList>
 
         <asp:DropDownList ID="ddlStatus" runat="server"
@@ -382,7 +374,6 @@
         <table class="products-table">
 
             <colgroup>
-                <col class="check-col" />
                 <col class="product-col" />
                 <col class="description-col" />
                 <col class="category-col" />
@@ -394,10 +385,6 @@
 
             <thead>
                 <tr>
-                    <th class="check-col">
-                        <asp:CheckBox ID="chkSelectAll" runat="server"
-                            CssClass="product-checkbox" />
-                    </th>
                     <th>Product</th>
                     <th>Description</th>
                     <th>Category</th>
@@ -409,134 +396,101 @@
             </thead>
 
             <tbody>
-
-                <!-- PRODUCT 1 -->
-                <tr>
-                    <td class="check-col">
-                        <asp:CheckBox ID="chkProduct1" runat="server"
-                            CssClass="product-checkbox" />
-                    </td>
-
-                    <td>
-                        <div class="product-cell">
-                            <img src="../Images/walnut.jpg"
-                                alt="Premium Walnut Veneer"
-                                class="product-image" />
-
-                            <span class="product-name">
-                                Premium Walnut Veneer
-                            </span>
-                        </div>
-                    </td>
-
-                    <td>
-                        High-quality natural walnut finish with fine grain texture.
-                    </td>
-
-                    <td>Veneers</td>
-                    <td>â‚¹85.00</td>
-                    <td class="stock-col">124</td>
-
-                    <td class="status-col">
-                        <span class="stock-badge">In Stock</span>
-                    </td>
-
-                    <td class="actions-col">
-                        <div class="actions">
-                            <a href="UpdateProduct.aspx?id=1" class="action-link" title="Edit">&#9998;</a>
-                            <a href="AdminProducts.aspx"
-                              class="action-link" title="Delete">&#128465;</a>
-                        </div>
-                    </td>
-                </tr>
-
-                <!-- PRODUCT 2 -->
-                <tr>
-                    <td class="check-col">
-                        <asp:CheckBox ID="chkProduct2" runat="server"
-                            CssClass="product-checkbox" />
-                    </td>
-
-                    <td>
-                        <div class="product-cell">
-                            <img src="../Images/laminate.jpg"
-                                alt="Arctic White High-Gloss Laminate"
-                                class="product-image" />
-
-                            <span class="product-name">
-                                Arctic White High-Gloss Laminate
-                            </span>
-                        </div>
-                    </td>
-
-                    <td>
-                        Durable, easy-to-clean reflective surface for modern interiors.
-                    </td>
-
-                    <td>Laminates</td>
-                    <td>â‚¹42.50</td>
-                    <td class="stock-col">45</td>
-
-                    <td class="status-col">
-                        <span class="stock-badge">In Stock</span>
-                    </td>
-
-                    <td class="actions-col">
-                        <div class="actions">
-                            <a href="UpdateProduct.aspx?id=2" class="action-link" title="Edit">&#9998;</a>
-                            <a href="AdminProducts.aspx"
-                                class="action-link" title="Delete">&#128465;</a>
-                        </div>
+                <asp:Repeater ID="rptProducts" runat="server">
+                    <ItemTemplate>
+                        <tr>
+                            <td>
+                                <div class="product-cell">
+                                    <img src='<%# ResolveUrl(String.IsNullOrEmpty(Convert.ToString(Eval("ImageUrl"))) ? "~/Images/cart-oak-veneer.jpg" : "~/" + Eval("ImageUrl").ToString().TrimStart('~', '/')) %>'
+                                        alt='<%# Eval("Name") %>'
+                                        class="product-image" />
+                                    <span class="product-name">
+                                        <%# Eval("Name") %>
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                <%# Eval("Description") %>
+                            </td>
+                            <td class="category-cell"><%# Eval("CategoryName") %></td>
+                            <td>
+                                &#8377;<%# String.Format("{0:N2}", Eval("Price")) %>
+                                <%# Convert.ToInt32(Eval("DiscountPercent")) > 0
+                                    ? "<div><span style='display:inline-block; margin-top:3px; padding:2px 6px; border-radius:4px; background:#dc2626; color:#fff; font-size:11px; font-weight:700;'>" + Eval("DiscountPercent") + "% OFF</span></div>"
+                                    : "" %>
+                            </td>
+                            <td class="stock-col"><%# Eval("Stock") %></td>
+                            <td class="status-col">
+                                <span class='<%# Convert.ToInt32(Eval("Stock")) > 0 ? "stock-badge" : "stock-badge out-of-stock" %>'>
+                                    <%# Convert.ToInt32(Eval("Stock")) > 0 ? "In Stock" : "Out of Stock" %>
+                                </span>
+                            </td>
+                            <td class="actions-col">
+                                <div class="actions">
+                                    <a href='<%# "UpdateProduct.aspx?id=" + Eval("ProductId") %>' class="action-link" title="Edit">&#9998;</a>
+                                    <a href='<%# "AdminProducts.aspx?action=del&id=" + Eval("ProductId") %>' class="action-link" title="Delete" style="color:#b42318;" onclick="return confirm('Are you sure you want to delete this product?');">&#128465;</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </ItemTemplate>
+                </asp:Repeater>
+                <tr id="noProductsRow" style="display:none;">
+                    <td colspan="7" style="text-align:center; padding:32px; color:#7a726d; font-size:14px;">
+                        No products match your search or selected filters.
                     </td>
                 </tr>
-
-                <!-- PRODUCT 3 -->
-                <tr>
-                    <td class="check-col">
-                        <asp:CheckBox ID="chkProduct3" runat="server"
-                            CssClass="product-checkbox" />
-                    </td>
-
-                    <td>
-                        <div class="product-cell">
-                            <img src="../Images/plywood.jpg"
-                                alt="Marine Grade Plywood"
-                                class="product-image" />
-
-                            <span class="product-name">
-                                Marine Grade Plywood 18mm
-                            </span>
-                        </div>
-                    </td>
-
-                    <td>
-                        Water-resistant structural grade plywood for demanding environments.
-                    </td>
-
-                    <td>Plywood</td>
-                    <td>â‚¹110.00</td>
-                    <td class="stock-col">0</td>
-
-                    <td class="status-col">
-                        <span class="stock-badge out-of-stock">
-                            Out of Stock
-                        </span>
-                    </td>
-
-                    <td class="actions-col">
-                        <div class="actions">
-                            <a href="UpdateProduct.aspx?id=3" class="action-link" title="Edit">&#9998;</a>
-                            <a href="AdminProducts.aspx"
-                                class="action-link" title="Delete">&#128465;</a>
-                        </div>
-                    </td>
-                </tr>
-
             </tbody>
         </table>
 
     </div>
 
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.getElementById('<%= txtSearch.ClientID %>') || document.querySelector('.search-input');
+        const categorySelect = document.getElementById('<%= ddlCategory.ClientID %>');
+        const statusSelect = document.getElementById('<%= ddlStatus.ClientID %>');
+        const rows = document.querySelectorAll('.products-table tbody tr:not(#noProductsRow)');
+        const emptyRow = document.getElementById('noProductsRow');
+
+        function filterProducts() {
+            const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
+            const cat = (categorySelect ? categorySelect.value : '').toLowerCase().trim();
+            const status = (statusSelect ? statusSelect.value : '').toLowerCase().trim();
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const nameEl = row.querySelector('.product-name');
+                const catEl = row.querySelector('.category-cell');
+                const statusEl = row.querySelector('.stock-badge');
+
+                const fullText = row.innerText.toLowerCase();
+                const rowCat = (catEl ? catEl.innerText : '').toLowerCase().trim();
+                const rowStatus = (statusEl ? statusEl.innerText : '').toLowerCase().trim();
+
+                const matchesSearch = !query || fullText.includes(query);
+                const matchesCat = !cat || rowCat === cat;
+                const matchesStatus = !status || rowStatus === status;
+
+                if (matchesSearch && matchesCat && matchesStatus) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            if (emptyRow) {
+                emptyRow.style.display = visibleCount === 0 ? '' : 'none';
+            }
+        }
+
+        if (searchInput) searchInput.addEventListener('input', filterProducts);
+        if (categorySelect) categorySelect.addEventListener('change', filterProducts);
+        if (statusSelect) statusSelect.addEventListener('change', filterProducts);
+        filterProducts();
+    });
+</script>
 
 </asp:Content>

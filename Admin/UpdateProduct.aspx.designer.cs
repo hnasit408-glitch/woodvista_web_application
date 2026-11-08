@@ -76,6 +76,10 @@ namespace woodvista.Admin
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblProductName;
+        protected global::System.Web.UI.WebControls.Label lblDiscount;
+        protected global::System.Web.UI.WebControls.RegularExpressionValidator revDiscount;
+        protected global::System.Web.UI.WebControls.RangeValidator rvDiscount;
+        protected global::System.Web.UI.WebControls.TextBox txtDiscount;
 
         /// <summary>
         /// txtProductName control.
