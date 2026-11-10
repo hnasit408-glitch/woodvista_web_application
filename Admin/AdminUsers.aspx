@@ -9,49 +9,49 @@
 
         .users-page {
             width: 100%;
-            padding: 16px 24px;
-            font-family: Arial, Helvetica, sans-serif;
-            color: #60350f;
+            padding: 28px 36px;
+            font-family: inherit;
+            color: #292522;
         }
 
         /* Heading and Add User button */
         .users-heading-row {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: space-between;
-            gap: 6px;
-            margin-bottom: 12px;
+            gap: 16px;
+            margin-bottom: 24px;
         }
 
         .users-title {
-            font-size: 18px;
+            font-size: 26px;
             font-weight: 700;
-            line-height: 1.3;
-            margin: 0 0 3px;
+            line-height: 1.2;
+            margin: 0;
             color: #60350f;
         }
 
         .users-subtitle {
-            font-size: 9px;
-            line-height: 1.5;
-            color: #777;
-            margin: 0;
+            font-size: 13.5px;
+            line-height: 1.45;
+            color: #7a726d;
+            margin: 6px 0 0;
         }
 
         .add-user-button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
-            width: 82px;
-            height: 32px;
+            gap: 6px;
+            height: 40px;
+            padding: 0 16px;
             flex-shrink: 0;
             border: none;
-            border-radius: 3px;
-            background: #8b4513;
+            border-radius: 6px;
+            background: #713000;
             color: #fff;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 9px;
+            font-family: inherit;
+            font-size: 13.5px;
             font-weight: 600;
             text-decoration: none;
             white-space: nowrap;
@@ -59,13 +59,13 @@
         }
 
         .add-user-button:hover {
-            background: #71370d;
+            background: #8b4310;
             color: #fff;
         }
 
         .add-user-plus {
-            font-size: 15px;
-            font-weight: 400;
+            font-size: 16px;
+            font-weight: 600;
             line-height: 1;
         }
 
@@ -73,45 +73,46 @@
         .users-toolbar {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 12px;
             width: 100%;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
         }
 
         .users-search {
             width: 100%;
-            max-width: 270px;
-            height: 27px;
-            padding: 0 9px;
-            border: 1px solid #e4e2df;
-            border-radius: 3px;
+            max-width: 300px;
+            height: 40px;
+            padding: 0 14px;
+            border: 1px solid #dcd5d1;
+            border-radius: 6px;
             background: #fff;
-            color: #444;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 9px;
+            color: #292522;
+            font-family: inherit;
+            font-size: 13.5px;
             outline: none;
         }
 
         .users-search:focus,
         .users-role-filter:focus {
-            border-color: #8b4513;
+            border-color: #713000;
         }
 
         .users-search::placeholder {
-            color: #888;
+            color: #7a726d;
             opacity: 1;
         }
 
         .users-role-filter {
-            width: 78px;
-            height: 27px;
-            padding: 0 5px;
-            border: 1px solid #e4e2df;
-            border-radius: 3px;
+            width: 140px;
+            height: 40px;
+            padding: 0 12px;
+            border: 1px solid #dcd5d1;
+            border-radius: 6px;
             background: #fff;
-            color: #555;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 8px;
+            color: #713000;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 500;
             outline: none;
         }
 
@@ -119,35 +120,38 @@
         .users-table-container {
             width: 100%;
             overflow-x: auto;
-            border: 1px solid #e8e6e3;
-            border-radius: 3px;
+            border: 1px solid #e2ddd9;
+            border-radius: 8px;
             background: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
         }
 
         .users-table {
             width: 100%;
-            min-width: 500px;
+            min-width: 650px;
             border-collapse: collapse;
             table-layout: fixed;
         }
 
         .users-table th {
-            padding: 8px 6px;
-            font-size: 8px;
+            padding: 14px 16px;
+            font-size: 12.5px;
             font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
             text-align: left;
-            color: #555;
-            background: #f8f7f6;
-            border-bottom: 1px solid #e8e6e3;
-            line-height: 1.2;
+            color: #554e4a;
+            background: #f7f4f2;
+            border-bottom: 1.5px solid #e2ddd9;
+            line-height: 1.4;
         }
 
         .users-table td {
-            padding: 4px 2px;
-            height: 45px;
-            font-size: 20px;
-            color: #555;
-            border-bottom: 1px solid #eeece9;
+            padding: 14px 16px;
+            font-size: 13.5px;
+            line-height: 1.45;
+            color: #2e2824;
+            border-bottom: 1px solid #eee9e6;
             vertical-align: middle;
         }
 
@@ -156,43 +160,38 @@
         }
 
         .users-table tbody tr:hover {
-            background: #fcfaf8;
+            background: #faf7f5;
         }
 
         /* Column sizing */
         .users-table th:nth-child(1),
         .users-table td:nth-child(1) {
-            width: 7%;
-            text-align: center;
+            width: 23%;
+            padding-left: 16px;
         }
 
         .users-table th:nth-child(2),
         .users-table td:nth-child(2) {
-            width: 20%;
+            width: 28%;
         }
 
         .users-table th:nth-child(3),
         .users-table td:nth-child(3) {
-            width: 26%;
+            width: 13%;
         }
 
         .users-table th:nth-child(4),
         .users-table td:nth-child(4) {
-            width: 12%;
+            width: 13%;
         }
 
         .users-table th:nth-child(5),
         .users-table td:nth-child(5) {
-            width: 12%;
+            width: 11%;
         }
 
         .users-table th:nth-child(6),
         .users-table td:nth-child(6) {
-            width: 11%;
-        }
-
-        .users-table th:nth-child(7),
-        .users-table td:nth-child(7) {
             width: 12%;
             text-align: center;
         }
@@ -210,15 +209,14 @@
         .user-details {
             display: flex;
             align-items: center;
-            gap: 3px;
+            gap: 10px;
             min-width: 0;
-            font-size: 15px;
         }
 
         .user-avatar {
-            width: 23px;
-            height: 23px;
-            min-width: 23px;
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -226,7 +224,7 @@
             border-radius: 50%;
             background: #eee4d9;
             color: #89501f;
-            font-size: 8px;
+            font-size: 12px;
             font-weight: 700;
         }
 
@@ -241,12 +239,10 @@
             display: block;
             max-width: 100%;
             overflow-wrap: anywhere;
-            font-size: 8px;
-            line-height: 1.3;
+            font-size: 13.5px;
+            line-height: 1.45;
             font-weight: 600;
-            color: #333;
-            font-size: 8px;
-
+            color: #2e2824;
         }
 
         .user-email {
@@ -254,25 +250,21 @@
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            font-size: 7px;
-            color: #777;
-                        font-size: 8px;
-
+            font-size: 13px;
+            color: #6e6661;
         }
 
 
         /* Role badges */
         .user-role {
             display: inline-block;
-            padding: 3px 5px;
-            border-radius: 2px;
+            padding: 4px 10px;
+            border-radius: 12px;
             background: #e9f0f5;
             color: #49677d;
-            font-size: 7px;
-            line-height: 1.1;
+            font-size: 12px;
+            line-height: 1.2;
             white-space: nowrap;
-            font-size: 9px;
-
         }
 
         .role-manager {
@@ -288,24 +280,20 @@
         /* Join dates */
         .user-join-date {
             display: block;
-            font-size: 7px;
-            line-height: 1.4;
-            color: #777;
-            font-size: 8px;
-
+            font-size: 13px;
+            line-height: 1.45;
+            color: #6e6661;
         }
 
         /* Status badges */
         .user-status {
             display: inline-block;
-            padding: 3px 5px;
-            border-radius: 8px;
-            font-size: 7px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
             font-weight: 600;
-            line-height: 1.1;
+            line-height: 1.2;
             white-space: nowrap;
-            font-size: 8px;
-
         }
 
         .status-active {
@@ -321,25 +309,21 @@
         /* Action icons */
         .user-actions {
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 5px;
-            font-size: 10px;
-
+            gap: 10px;
+            font-size: 16px;
         }
 
         .user-action {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 14px;
-            height: 12px;
-            padding: 0;
+            padding: 2px;
             border: none;
             background: transparent;
             color: #666;
-            font-size: 10px;
+            font-size: 16px;
             line-height: 1;
             text-decoration: none;
             cursor: pointer;
@@ -384,29 +368,6 @@
 
         </div>
 
-        <!-- Search and role filter -->
-        <div class="users-toolbar">
-
-            <asp:TextBox
-                ID="txtSearchUsers"
-                runat="server"
-                CssClass="users-search"
-                placeholder="⌕  Search users by name or email...">
-            </asp:TextBox>
-
-            <asp:DropDownList
-                ID="ddlUserRoles"
-                runat="server"
-                CssClass="users-role-filter">
-                <asp:ListItem Text="All Roles" Value="All" />
-                <asp:ListItem Text="Admin" Value="Admin" />
-                <asp:ListItem Text="Manager" Value="Manager" />
-                <asp:ListItem Text="Sales" Value="Sales" />
-                <asp:ListItem Text="Staff" Value="Staff" />
-            </asp:DropDownList>
-
-        </div>
-
         <!-- Users table -->
         <div class="users-table-container">
 
@@ -414,9 +375,6 @@
 
                 <thead>
                     <tr>
-                        <th>
-                            <input type="checkbox" class="user-checkbox" />
-                        </th>
                         <th>Name</th>
                         <th>Email</th>
                         <th>Role</th>
@@ -427,161 +385,37 @@
                 </thead>
 
                 <tbody>
-
-                    <!-- User 1 -->
-                    <tr>
-                        <td>
-                            <input type="checkbox" class="user-checkbox" />
-                        </td>
-
-                        <td>
-                            <div class="user-details">
-                                <div class="user-avatar">
-                                    <img src="../Images/profile.jpg" alt="Eleanor" />
-                                </div>
-                                <span class="user-name">Eleanor Vance</span>
-                            </div>
-                        </td>
-
-                        <td>
-                            <span class="user-email">eleanor@example.com</span>
-                        </td>
-
-                        <td>
-                            <span class="user-role">Admin</span>
-                        </td>
-
-                        <td>
-                            <span class="user-join-date">Oct 12,<br />2023</span>
-                        </td>
-
-                        <td>
-                            <span class="user-status status-active">Active</span>
-                        </td>
-
-                        <td>
-                            <div class="user-actions">
-                                <a href="#" class="user-action" title="View">&#9675;</a>
-                                <a href="#" class="user-action" title="Edit">&#9998;</a>
-                                <a href="#" class="user-action" title="Delete">&#128465;</a>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <!-- User 2 -->
-                    <tr>
-                        <td>
-                            <input type="checkbox" class="user-checkbox" />
-                        </td>
-
-                        <td>
-                            <div class="user-details">
-                                <div class="user-avatar">MT</div>
-                                <span class="user-name">Marcus Thorne</span>
-                            </div>
-                        </td>
-
-                        <td>
-                            <span class="user-email">marcus@example.com</span>
-                        </td>
-
-                        <td>
-                            <span class="user-role role-manager">Manager</span>
-                        </td>
-
-                        <td>
-                            <span class="user-join-date">Nov 05,<br />2023</span>
-                        </td>
-
-                        <td>
-                            <span class="user-status status-active">Active</span>
-                        </td>
-
-                        <td>
-                            <div class="user-actions">
-                                <a href="#" class="user-action" title="View">&#9675;</a>
-                                <a href="#" class="user-action" title="Edit">&#9998;</a>
-                                <a href="#" class="user-action" title="Delete">&#128465;</a>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <!-- User 3 -->
-                    <tr>
-                        <td>
-                            <input type="checkbox" class="user-checkbox" />
-                        </td>
-
-                        <td>
-                            <div class="user-details">
-                                <div class="user-avatar">SJ</div>
-                                <span class="user-name">Sarah Jenkins</span>
-                            </div>
-                        </td>
-
-                        <td>
-                            <span class="user-email">s_jenkins@example.com</span>
-                        </td>
-
-                        <td>
-                            <span class="user-role role-staff">Staff</span>
-                        </td>
-
-                        <td>
-                            <span class="user-join-date">Jan 22,<br />2024</span>
-                        </td>
-
-                        <td>
-                            <span class="user-status status-active">Active</span>
-                        </td>
-
-                        <td>
-                            <div class="user-actions">
-                                <a href="#" class="user-action" title="View">&#9675;</a>
-                                <a href="#" class="user-action" title="Edit">&#9998;</a>
-                                <a href="#" class="user-action" title="Delete">&#128465;</a>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <!-- User 4 -->
-                    <tr>
-                        <td>
-                            <input type="checkbox" class="user-checkbox" />
-                        </td>
-
-                        <td>
-                            <div class="user-details">
-                                <div class="user-avatar">LC</div>
-                                <span class="user-name">Liam Chen</span>
-                            </div>
-                        </td>
-
-                        <td>
-                            <span class="user-email">l.chen@example.com</span>
-                        </td>
-
-                        <td>
-                            <span class="user-role role-staff">Staff</span>
-                        </td>
-
-                        <td>
-                            <span class="user-join-date">Feb 14,<br />2024</span>
-                        </td>
-
-                        <td>
-                            <span class="user-status status-inactive">Inactive</span>
-                        </td>
-
-                        <td>
-                            <div class="user-actions">
-                                <a href="#" class="user-action" title="View">&#9675;</a>
-                                <a href="#" class="user-action" title="Edit">&#9998;</a>
-                                <a href="#" class="user-action" title="Delete">&#128465;</a>
-                            </div>
-                        </td>
-                    </tr>
-
+                    <asp:Repeater ID="rptUsers" runat="server">
+                        <ItemTemplate>
+                            <tr>
+                                <td>
+                                    <div class="user-details">
+                                        <div class="user-avatar">
+                                            <img src="../Images/profile.png" alt="User" />
+                                        </div>
+                                        <span class="user-name"><%# Eval("FullName") %></span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="user-email"><%# Eval("Email") %></span>
+                                </td>
+                                <td>
+                                    <span class="user-role">Customer</span>
+                                </td>
+                                <td>
+                                    <span class="user-join-date"><%# Convert.ToDateTime(Eval("CreatedAt")).ToString("MMM dd, yyyy") %></span>
+                                </td>
+                                <td>
+                                    <span class="user-status status-active">Active</span>
+                                </td>
+                                <td>
+                                    <div class="user-actions">
+                                        <a href='<%# "AdminUsers.aspx?action=del&id=" + Eval("UserId") %>' class="user-action" title="Delete" style="color:#b42318;">&#128465;</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </ItemTemplate>
+                    </asp:Repeater>
                 </tbody>
 
             </table>
@@ -589,5 +423,4 @@
         </div>
 
     </div>
-
 </asp:Content>
