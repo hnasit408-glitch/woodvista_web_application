@@ -1,0 +1,29 @@
+# Visual Studio and build output
+.vs/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.cache
+
+# NuGet packages are restored from packages.config
+packages/
+
+# Local database files and backups
+*.mdf
+*.ldf
+*.ndf
+*.bak
+
+# Local secrets and environment-specific settings
+.env
+.env.*
+!.env.example
+secrets.json
+secrets.config
+*.secrets.json
+*.secrets.config
+*.pubxml
+*.publishsettings
