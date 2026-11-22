@@ -1,0 +1,160 @@
+<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Site1.Master.vb" Inherits="WebApp.Site1" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - WoodVista</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <!-- WoodVista Custom Theme Stylesheet -->
+    <link href="~/Content/woodvista.css?v=3" rel="stylesheet" type="text/css" />
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server" novalidate="novalidate">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" />
+        <!-- Top Navigation Bar -->
+        <header class="wv-header">
+            <div class="wv-header-inner">
+                <a href="Default.aspx" class="wv-logo">
+                    <img src='<%= ResolveUrl("~/Images/woodvista-logo.png") %>' alt="WoodVista" class="wv-nav-logo" />
+                    WoodVista
+                </a>
+
+                <nav class="wv-nav">
+                    <a href="Default.aspx" class='<%= GetNavLinkClass("Default.aspx") %>'>Home</a>
+                    <a href="Products.aspx" class='<%= GetNavLinkClass("Products.aspx") %>'>Products</a>
+                    <a href="Categories.aspx" class='<%= GetNavLinkClass("Categories.aspx") %>'>Categories</a>
+                    <a href="Offers.aspx" class='<%= GetNavLinkClass("Offers.aspx") %>'>Offers</a>
+                    <a href="About.aspx" class='<%= GetNavLinkClass("About.aspx") %>'>About</a>
+                    <a href="Contact.aspx" class='<%= GetNavLinkClass("Contact.aspx") %>'>Contact</a>
+                </nav>
+
+                <div class="wv-header-actions">
+                    <!-- Search Bar -->
+                    <div class="wv-search-bar">
+                        <input type="text" id="wvSearchInput" placeholder="Search..." class="wv-search-input" onkeydown="if(event.key==='Enter'||event.keyCode===13){event.preventDefault();wvDoSearch();return false;}" />
+                        <button type="button" class="wv-search-submit" aria-label="Search" onclick="wvDoSearch()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <script type="text/javascript">
+                        function wvDoSearch() {
+                            var inp = document.getElementById('wvSearchInput');
+                            var q = inp ? inp.value.trim() : '';
+                            var target = '<%= ResolveUrl("~/Search.aspx") %>';
+                            window.location.href = q ? (target + '?q=' + encodeURIComponent(q)) : target;
+                        }
+                        document.addEventListener('DOMContentLoaded', function () {
+                            var inp = document.getElementById('wvSearchInput');
+                            if (inp) {
+                                var params = new URLSearchParams(window.location.search);
+                                var qParam = params.get('q');
+                                if (qParam) {
+                                    inp.value = qParam;
+                                }
+                            }
+                        });
+                    </script>
+
+                    <!-- Wishlist Icon -->
+                    <a href="Wishlist.aspx" class="wv-action-icon" title="Wishlist" aria-label="Wishlist">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </a>
+
+                    <!-- Cart Icon -->
+                    <a href="Cart.aspx" class="wv-action-icon" title="Shopping Cart" aria-label="Shopping Cart">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                    </a>
+
+                    <!-- Account / Profile Icon -->
+                    <a href="Profile.aspx" class="wv-action-icon" title="My Account" aria-label="My Account">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+
+                    <!-- Login / User Button -->
+                    <asp:PlaceHolder ID="phAnonymous" runat="server">
+                        <a href="Login.aspx" class="wv-nav-btn">Login</a>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="phLoggedIn" runat="server" Visible="false">
+                        <a href="Profile.aspx" class="wv-nav-btn" style="background:#552800; border-color:#552800; color:#fff;" title="View Profile">
+                            <asp:Literal ID="litNavUserName" runat="server"></asp:Literal>
+                        </a>
+                    </asp:PlaceHolder>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Placeholder -->
+        <main>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <!-- Footer -->
+        <footer class="wv-footer">
+            <div class="wv-footer-inner">
+                <!-- Brand Info -->
+                <div class="wv-footer-col">
+                    <div class="wv-footer-logo">WoodVista</div>
+                    <p class="wv-footer-tagline">Premium wood showroom for quality materials.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="wv-footer-col">
+                    <div class="wv-footer-heading">QUICK LINKS</div>
+                    <ul class="wv-footer-links">
+                        <li><a href="Default.aspx">Home</a></li>
+                        <li><a href="Products.aspx">Products</a></li>
+                        <li><a href="Categories.aspx">Categories</a></li>
+                        <li><a href="Offers.aspx">Special Offers</a></li>
+                        <li><a href="About.aspx">About Us</a></li>
+                        <li><a href="Contact.aspx">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div class="wv-footer-col">
+                    <div class="wv-footer-heading">CUSTOMER SERVICE</div>
+                    <ul class="wv-footer-links">
+                        <li><a href="Profile.aspx">My Account</a></li>
+                        <li><a href="Wishlist.aspx">Wishlist</a></li>
+                        <li><a href="Cart.aspx">Cart</a></li>
+                        <li><a href="OrderHistory.aspx">Orders</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Us -->
+                <div class="wv-footer-col">
+                    <div class="wv-footer-heading">CONTACT US</div>
+                    <div class="wv-footer-contact">
+                        <p>123 WoodVista Way, Timber City</p>
+                        <p>+1 (555) 123-4567</p>
+                        <p><a href="mailto:hello@woodvista.com">hello@woodvista.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </form>
+</body>
+</html>

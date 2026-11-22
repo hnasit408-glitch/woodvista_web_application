@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create an Account - WoodVista</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <!-- WoodVista Custom Theme Stylesheet -->
+    <link href="Content/woodvista.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="wv-header">
+        <div class="wv-header-inner">
+            <a href="Default.aspx" class="wv-logo">
+                <img src="Images/woodvista-logo.png" alt="WoodVista" class="wv-nav-logo" />
+                WoodVista
+            </a>
+
+            <nav class="wv-nav">
+                <a href="Default.aspx" class="wv-nav-link active">Home</a>
+                <a href="#" class="wv-nav-link">Products</a>
+                <a href="#" class="wv-nav-link">Categories</a>
+                <a href="About.aspx" class="wv-nav-link">About</a>
+                <a href="Contact.aspx" class="wv-nav-link">Contact</a>
+            </nav>
+
+            <div class="wv-header-actions">
+                <!-- Search Icon -->
+                <a href="#" class="wv-action-icon" title="Search" aria-label="Search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </a>
+
+                <!-- Wishlist Icon -->
+                <a href="#" class="wv-action-icon" title="Wishlist" aria-label="Wishlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+
+                <!-- Cart Icon -->
+                <a href="#" class="wv-action-icon" title="Shopping Cart" aria-label="Shopping Cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                </a>
+
+                <!-- Account / Profile Icon -->
+                <a href="#" class="wv-action-icon" title="My Account" aria-label="My Account">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+
+                <!-- Login Button -->
+                <a href="Login.aspx" class="wv-nav-btn">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="wv-main-wrapper">
+        <!-- WoodVista Brand Logo Header -->
+        <div class="wv-heading-section">
+            <img src="Images/woodvista-logo.png" alt="WoodVista Logo" class="wv-brand-logo" />
+        </div>
+
+        <!-- Registration Card -->
+        <div class="wv-login-card">
+            <h2 class="wv-card-title text-center">Create an Account</h2>
+            <p class="wv-card-subtitle text-center">Join WoodVista Showroom</p>
+
+            <form action="Register.aspx" method="post">
+                <!-- Full Name Field -->
+                <div class="wv-form-group">
+                    <label for="txtFullName" class="wv-form-label">Full Name</label>
+                    <input type="text" id="txtFullName" name="txtFullName" class="wv-form-control" placeholder="John Doe" />
+                </div>
+
+                <!-- Email Address Field -->
+                <div class="wv-form-group">
+                    <label for="txtEmail" class="wv-form-label">Email Address</label>
+                    <input type="text" id="txtEmail" name="txtEmail" class="wv-form-control" placeholder="you@example.com" />
+                </div>
+
+                <!-- Password Field -->
+                <div class="wv-form-group">
+                    <label for="txtPassword" class="wv-form-label">Password</label>
+                    <input type="password" id="txtPassword" name="txtPassword" class="wv-form-control" placeholder="••••••••" />
+                </div>
+
+                <!-- Confirm Password Field -->
+                <div class="wv-form-group">
+                    <label for="txtConfirmPassword" class="wv-form-label">Confirm Password</label>
+                    <input type="password" id="txtConfirmPassword" name="txtConfirmPassword" class="wv-form-control" placeholder="••••••••" />
+                </div>
+
+                <!-- Register Button -->
+                <button type="submit" class="wv-btn-primary">Register</button>
+
+                <!-- Login Link -->
+                <div class="wv-card-footer">
+                    Already have an account? <a href="Login.aspx" class="wv-create-link">Login</a>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="wv-footer">
+        <div class="wv-footer-inner">
+            <div class="wv-footer-col">
+                <div class="wv-footer-logo">WoodVista</div>
+                <p class="wv-footer-tagline">Premium wood showroom for quality materials.</p>
+            </div>
+            <div class="wv-footer-col">
+                <div class="wv-footer-heading">QUICK LINKS</div>
+                <ul class="wv-footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="wv-footer-col">
+                <div class="wv-footer-heading">CUSTOMER SERVICE</div>
+                <ul class="wv-footer-links">
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Wishlist</a></li>
+                    <li><a href="#">Cart</a></li>
+                    <li><a href="#">Orders</a></li>
+                </ul>
+            </div>
+            <div class="wv-footer-col">
+                <div class="wv-footer-heading">CONTACT US</div>
+                <div class="wv-footer-contact">
+                    <p>123 WoodVista Way, Timber City</p>
+                    <p>+1 (555) 123-4567</p>
+                    <p><a href="mailto:hello@woodvista.com">hello@woodvista.com</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
